@@ -15,6 +15,8 @@
 - エンタープライズ向け MCP 認証
 - Agent Skills によるモジュラー知識パッケージ
 
+![image](docs\images\image01.png)
+
 > **Note:** このワークショップは `agent-framework==1.0.0` に最適化されています。異なるバージョンでは API の変更により動作しない場合があります。
 
 ## 前提条件
@@ -124,6 +126,9 @@ cd jaeger
 docker compose up -d
 # http://localhost:16686 で Jaeger UI にアクセス
 ```
+
+![image](docs\images\image02.png)
+
 
 ## 環境変数
 
