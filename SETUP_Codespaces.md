@@ -8,6 +8,26 @@
 
 GitHub リポジトリページの緑色の「**<> Code**」ボタンをクリックし、「**Codespaces**」タブから「**Create codespace on main**」ボタンを押下します。
 
+### トラブルシューティング: postCreateCommand が失敗した場合
+
+Codespaces 起動時に `postCreateCommand` が途中で失敗し、依存関係が正しくインストールされない場合があります。その場合は、ターミナルで以下の **いずれか** を実行してください。
+
+**方法 A — セットアップスクリプトを実行（推奨）**
+
+```bash
+bash setup.sh
+```
+
+**方法 B — ワンライナーで実行**
+
+```bash
+sudo rm -f /etc/apt/sources.list.d/yarn.list && sudo apt update && sudo apt install -y graphviz && pip install --upgrade pip && pip install -r requirements.txt
+```
+
+> **Note:** どちらも devcontainer の `postCreateCommand` と同じ処理を手動で実行します。
+
+---
+
 ### 2. システムパッケージのインストール
 
 一部のチュートリアル（マルチエージェントワークフローの可視化など）で Graphviz を使用します。devcontainer には含まれていますが、手動セットアップの場合は以下を実行してください：

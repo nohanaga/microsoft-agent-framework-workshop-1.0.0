@@ -8,6 +8,26 @@ This workshop teaches you how to design and run AI agents using **Microsoft Agen
 
 Click the green "**<> Code**" button on the GitHub repository page, then select the "**Codespaces**" tab and click "**Create codespace on main**".
 
+### Troubleshooting: postCreateCommand Failed
+
+The `postCreateCommand` may fail during Codespaces startup, leaving dependencies uninstalled. In that case, run **either** of the following in the terminal:
+
+**Option A — Run the setup script (recommended)**
+
+```bash
+bash setup.sh
+```
+
+**Option B — Run a one-liner**
+
+```bash
+sudo rm -f /etc/apt/sources.list.d/yarn.list && sudo apt update && sudo apt install -y graphviz && pip install --upgrade pip && pip install -r requirements.txt
+```
+
+> **Note:** Both options perform the same steps as the devcontainer's `postCreateCommand` manually.
+
+---
+
 ### 2. Install System Packages
 
 Some tutorials (such as multi-agent workflow visualization) use Graphviz. It is included in the devcontainer, but for manual setup, run the following:
